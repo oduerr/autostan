@@ -1,0 +1,16 @@
+{
+  "extracted_utc": "2026-08-10T19:14:23Z",
+  "sources": {
+    "v2_mcp": "results_agent/benchmarks",
+    "v1_cli": "results_agent_laptop/benchmarks"
+  },
+  "datasets": [
+    "regression_1d",
+    "spatial_2"
+  ],
+  "n_runs": 176,
+  "n_runs_scored": 132,
+  "n_defective_corrected": 3,
+  "n_models": 50,
+  "runs_tsv_sha256_16": "15544afce51f6aa5"
+}

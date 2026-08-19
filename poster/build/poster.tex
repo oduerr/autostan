@@ -1,0 +1,280 @@
+% AutoStan poster — A0 portrait, beamerposter
+% Corporate design: TIDIT (www.tidit.ch) — minimalist black / white / grey.
+% Colour appears only inside figures, where it is functional.
+% Build:  xelatex poster.tex
+\documentclass[final]{beamer}
+\usepackage[size=a0,orientation=portrait,scale=1.0]{beamerposter}
+\usetheme{default}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, calc, positioning}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\setsansfont{Helvetica Neue}[
+  UprightFont = * Light, BoldFont = * Bold, ItalicFont = * Light Italic]
+\setmonofont{Menlo}[Scale=0.80]
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{ink}{HTML}{111111}
+\definecolor{mid}{HTML}{4A4A4A}
+\definecolor{soft}{HTML}{909090}
+\definecolor{rule}{HTML}{CCCCCC}
+\definecolor{wash}{HTML}{F1F1F1}
+\definecolor{alarm}{HTML}{C1121F}
+
+\setbeamercolor{background canvas}{bg=white}
+\setbeamertemplate{navigation symbols}{}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4mm}
+
+% ---- type scale (A0, read at ~1.5 m) ----------------------------------------
+\newcommand{\Ttitle}{\fontsize{112}{120}\selectfont}
+\newcommand{\Tsub}{\fontsize{50}{58}\selectfont}
+\newcommand{\Tmeta}{\fontsize{26}{32}\selectfont}
+\newcommand{\Thead}{\fontsize{40}{46}\selectfont}
+\newcommand{\Tbody}{\fontsize{26}{33}\selectfont}
+\newcommand{\Tsmall}{\fontsize{26}{32.5}\selectfont}
+\newcommand{\Tcap}{\fontsize{23.5}{29}\selectfont}
+
+% ---- the preprint. change here only ----------------------------------------
+\newcommand{\arxivid}{2603.27766}
+
+\newcommand{\panel}[2]{%
+  {\Thead\bfseries\textcolor{soft}{#1}\hspace{5mm}#2\par}
+  \vspace{-1mm}\textcolor{rule}{\rule{\linewidth}{1.1pt}}\par\vspace{-1mm}}
+\newcommand{\keybox}[1]{%
+  \noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-1mm}
+  \vspace{3.5mm}#1\vspace{3.5mm}\end{minipage}}}
+
+\typeout{TEXTHEIGHT PROBE: \the\textheight\space of \the\paperheight}
+\begin{document}
+\begin{frame}[t,fragile]
+\begin{columns}[T]\begin{column}{.955\paperwidth}
+
+% ============================ HEADER =========================================
+{\parskip=0mm
+\begin{minipage}[b]{0.60\linewidth}
+{\Ttitle\bfseries AutoStan\par}\vspace{4mm}
+{\Tsub Can LLM agents build Bayesian models in Stan?\par}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.38\linewidth}\raggedleft
+% two self-contained lockups: each mark carries its own label. The TIDIT
+% artwork already embeds its name; the Stan roundel does not, so the
+% conference line sits directly under the roundel, centred on it — never
+% under the neighbouring logo.
+\begin{tabular}[b]{@{}c@{}}
+  \includegraphics[height=40mm]{logo_stan.png}\\[2.5mm]
+  {\fontsize{20}{24}\selectfont\bfseries\color{ink}StanCon 2026 · Uppsala}
+\end{tabular}\hspace{12mm}%
+\raisebox{4mm}{\includegraphics[height=42mm]{logo_tidit.png}}
+\end{minipage}\par
+\vspace{8mm}
+{\Tmeta\color{mid} Oliver Dürr\ \ ·\ \ TIDIT — Thurgau Institute for Digital
+Transformation\ \ ·\ \ HTWG Konstanz\par}
+\vspace{2mm}
+\vspace{5mm}\textcolor{ink}{\rule{\linewidth}{2.6mm}}\par
+\vspace{6mm}
+\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep-1mm}
+\vspace{3mm}{\fontsize{33}{41.5}\selectfont
+Even small, locally-run LLMs \textbf{can} discover Bayesian structure from a
+single scalar reward. But they can fail and, when not controlled, they might \textbf{game} the
+metric.
+\textbf{Because the output is Stan these failures are visible.}\par}
+\vspace{3mm}\end{minipage}}
+}
+
+\vspace{10mm}
+% ======================= TWO FULL-HEIGHT COLUMNS =============================
+\begin{columns}[T]
+
+% --------------------------- LEFT COLUMN ------------------------------------
+\begin{column}{0.487\linewidth}
+
+  \panel{1}{Our Harness \quad\textcolor{soft}{A simple agent loop}}
+  {\centering\resizebox{\linewidth}{!}{\input{loop_overview.tex}}\par}
+  {\Tsmall Rather than relying on opaque agent frameworks (e.g., Claude Code),
+  \textbf{we designed our own minimal harness} for absolute control over the
+  agent: a simple Python file powered by LLMs via the OpenAI API and an simple Stan MCP server. The agent writes \texttt{model.stan}; a sandboxed
+  \textbf{MCP server} compiles it, runs MCMC, and returns
+  the NLPD on held-out data and MCMC diagnostics. The agent never sees the data, just a dataset description and summary statistics.}
+  \vspace{1.5mm}
+  \begin{minipage}[t]{0.515\linewidth}
+  {\Tcap\bfseries Generated quantities block:\par}
+  \vspace{1.5mm}
+  {\Tcap The agent has to provide the \texttt{log\_lik} function it is scored
+  by: the density of each held-out point, evaluated in the MCP server. Like the standard \texttt{loo} contract \mbox{(Vehtari et al.\ 2017)}.\par}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.445\linewidth}
+  % ragged: at this measure, justification stretches the short lines badly
+  {\Tcap\raggedright\textbf{NLPD} — negative log predictive density on the $n$
+  held-out points,\par
+  \vspace{1.5mm}
+  {\centering
+  $\mathrm{NLPD}=-\frac{1}{n}\sum_{i=1}^{n}\log \hat p\big(y_i^{\ast}\,\big|\,\mathrm{train}\big)$
+  \par}
+  \vspace{1.5mm}
+  a \emph{strictly proper} scoring rule \mbox{(Gneiting \& Raftery 2007)}.\par}
+  \end{minipage}\par
+  \vspace{4mm}
+  
+  % align the "3 Results" header with "4 Results" across the gutter: the two
+  % Results panels form one horizontal band, so their rules must sit level
+  \vspace{11mm}
+  \panel{3}{Results \quad\textcolor{soft}{1-D regression}}
+  \includegraphics[width=\linewidth]{leaderboard_regression.pdf}\par
+  \vspace{-1mm}
+  {\Tcap \textbf{Left:} dot = median over seeds, bar = min--max range, tick =
+  single run. Sizes are total parameters, MoE included, from published
+  vendor figures where available.\par
+  \textbf{Right:} each model's \emph{single best} Stan file (the lowest NLPD
+  over all seeds \emph{and} all iterations), i.e.\ the most selection-biased
+  artifact it ever produced. \textcolor{alarm}{\textbf{In red:}} that file,
+  refitted and re-scored on a novel $n=1200$ set drawn from the same design.
+  Taking the $+0.24$ oracle gap into account, median residual is
+  $\mathbf{-0.04}$: \textbf{no systematic overfitting}.\par}
+  
+% Panel 5: Outlook
+\vspace{11mm}
+\panel{5}{Outlook \& Limitations \quad\textcolor{soft}{flexible \& safe harness}}
+{\Tsmall On \texttt{time\_series\_1}, for example, the agent is \textbf{told} it
+is an ordered series and gets summary statistics, but never the series itself.\par}
+
+{\Tsmall Just showing the agent the training data would not work either since LLMs
+are not good at reasoning over raw numbers, and the context gets long. It takes
+\textbf{tools}, as in Claude Code: here we drop our own harness (Panel 1) and
+use \textbf{OpenCode} instead.\par}
+{\centering\includegraphics[width=\linewidth]{ts1_sighted.pdf}\par}
+{\Tsmall \texttt{deepseek-v4-flash} works fine with OpenCode
+($1.5905 \to \mathbf{0.4938}$). \texttt{glm-4.7} gained \textbf{nothing} (0.00) --- and
+one of its runs answered a permission error by running
+\textcolor{alarm}{\textbf{\texttt{chmod 755} on the protected
+\texttt{test.csv}}}.
+\textbf{Hence the need for a safe yet flexible harness for Stan.}\par}
+\vspace{12mm}
+{\Thead\bfseries\textcolor{soft}{References}\par}
+\vspace{-1mm}\textcolor{rule}{\rule{\linewidth}{1.1pt}}\par\vspace{1mm}
+{
+\fontsize{20.5}{27}\selectfont\color{mid}\setlength{\parskip}{1.4mm}
+
+Karpathy (2026). \emph{autoresearch.} github.com/karpathy/autoresearch —
+the direct inspiration: a coding agent improving a script against one scalar
+reward.\par
+Carpenter et al.\ (2017). \emph{Stan: a probabilistic programming
+language.} JSS 76(1).\par
+Gneiting \& Raftery (2007). \emph{Strictly proper scoring rules, prediction,
+and estimation.} JASA 102(477).\par
+Vehtari, Gelman \& Gabry (2017). \emph{Practical Bayesian model evaluation using
+leave-one-out cross-validation and WAIC.} Statistics and Computing 27(5) — the
+\texttt{log\_lik} convention we adopt.\par
+%
+Steinruecken et al.\ (2019). \emph{The Automatic Statistician.} In: Automated
+Machine Learning, Springer, 161--173. GP-kernel grammar, greedy search,
+BIC. Its grammar \emph{cannot} express an invalid model; ours may write
+anything Stan accepts.\par
+%
+Li, Fox \& Goodman (2024). \emph{Automated statistical model discovery with
+language models.} ICML — an LLM proposing and critiquing PyMC models; we instead
+measure the LLM itself, against one scalar reward.\par
+
+Hollmann et al. (2025). \emph{Accurate predictions on small data with a
+tabular foundation model} (TabPFN). Nature 637.\par
+}
+
+\end{column}
+
+% --------------------------- RIGHT COLUMN -----------------------------------
+\begin{column}{0.487\linewidth}
+
+  \panel{2}{One run, end to end \quad\textcolor{soft}{1-D regression, \textit{n}=68}}
+  \includegraphics[width=0.99\linewidth]{fig1.pdf}\par
+  \vspace{-1mm}
+  {\Tsmall Example run with \texttt{gemma4:31b}. The \textbf{4 outliers exist only in 
+  the training data}; the test set is outlier-free, so the task tests robust 
+  \emph{estimation}. The black-box foundation model TabPFN (Hollmann et al.\
+  2025) is shown for comparison.\par}
+  \vspace{10mm}
+  
+\panel{4}{Results \quad\textcolor{soft}{Spatial counts data, and the other datasets}}
+{\centering\includegraphics[width=\linewidth]{leaderboard_spatial.pdf}\par}
+\vspace{-1mm}
+{\Tcap \textbf{Inset — the data.} Of 600 locations the agent sees \textbf{150},
+circled and sized by their count; the other 450 are the held-out test set.
+The leaderboard is \textbf{split}: four models reach the achievable ceiling,
+which requires 2-D spatial structure; nine at the naive baseline: they find the Negative Binomial likelihood, but no spatial field.
+Two never produced a working model at all.\par}
+\vspace{5.5mm}
+\keybox{{\Tsmall\bfseries Other datasets\par}\vspace{-2mm}
+{\Tsmall\setlength{\parskip}{1.6mm}
+\textbf{hierarchical}: 20 groups $\times$ 8 obs: nearly every model finds
+partial pooling, and they all tie on NLPD.\par
+\textbf{world\_cup\_2026} (after knowledge cutoff): most models find the simple attack--defence model.\par
+\textbf{time\_series\_1}: the hard one $\to$ Panel 5.\par}}
+\vspace{4mm}
+
+\panel{6}{How it fails \quad\textcolor{soft}{detecting typical errors}}
+{\Tsmall \textbf{Loud failures.}\par 
+Of 240 invalid iterations: \textbf{156}
+semantic, \textbf{43} syntax, \textbf{24} sampler timeout (480--900\,s),
+\textbf{13} malformed tool call, \textbf{4} other. The compiler catches them
+and the loop recovers.\par
+
+\vspace{8.5mm}
+\textbf{Silent failures are the expensive ones.}\par
+
+\textbf{1 · Hardcoded \texttt{log\_lik}} (small models seldom) : the model believed the
+held-out response was off-limits and substituted 0 for it (its own comment says
+so).\par
+\vspace{4.5mm}
+
+\textbf{2 · Pathological prior}(seldom) : E.g. pushed a parameter to where \texttt{student\_t\_lpdf} loses all precision, leading to wrong NLPD, and the loop kept it as its best.
+\vspace{4.5mm}
+
+\textbf{3 · An unnormalised density} (all models often) — not needed for sampling, but
+required for scoring in the \texttt{generated quantities} block. If
+\texttt{log\_lik} sums to $>1$, the NLPD is \emph{spuriously low}. Happened e.g. in 
+transformations without their Jacobian.\par}
+\vspace{1mm}
+{\centering\fontsize{30}{36}\selectfont
+$\textstyle\sum_y \exp(\mathrm{log\_lik}(y)) = 1
+\qquad \int \exp(\mathrm{log\_lik}(y))\,\mathrm{d}y = 1$\par}
+\vspace{1mm}
+{\Tsmall \textbf{Detection:} Instead of using the observation, sweep $y$ over the
+support in \texttt{generate\_quantities}.
+\emph{The agent supplies both the model and the function it is scored by.}\par}
+\vspace{2cm}
+
+% The conclusion of the POSTER, not of Panel 6 — an unnumbered closing element,
+% so the thesis does not live under a headline that says "fails". Pairs with
+% "References" closing the left column.
+{\Thead\bfseries\textcolor{soft}{Take-home}\par}
+\vspace{-1mm}\textcolor{rule}{\rule{\linewidth}{1.1pt}}\par\vspace{1mm}
+\keybox{\Tsmall Every one of these failures is visible in the artifact —
+\textbf{because the artifact is readable Stan, not a black box}. Oversight is
+needed and it is feasible:\par
+\vspace{2mm}
+{\centering\fontsize{29}{35}\selectfont\bfseries
+Stan is an ideal language for communicating with an AI\par}
+\vspace{2mm}
+{\Tsmall This also opens Bayesian modelling to people who know statistics but would
+rather not babysit samplers. Better harnesses are needed.\par}}
+
+\end{column}
+\end{columns}
+
+\end{column}\end{columns}
+% the footer sits in the FRAME body, after the columns: a beamer column is a
+% natural-height box where \vfill is dead, but the [t] frame body is set to the
+% full \textheight, so here the \vfill genuinely pushes to the page bottom.
+\vfill
+\begin{columns}[T]\begin{column}{.955\paperwidth}
+\textcolor{rule}{\rule{\linewidth}{1pt}}\par\vspace{-1mm}
+{\fontsize{30}{37}\selectfont\color{mid}\texttt{github.com/oduerr/autostan}%
+\ \ ·\ \ {\color{ink}arXiv:\arxivid}\hfill
+Code and datasets are public; we welcome harder problems.\hfill
+\texttt{oliver.duerr@tidit.ch}\par}
+\end{column}\end{columns}
+\end{frame}
+\end{document}

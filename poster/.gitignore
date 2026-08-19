@@ -1,0 +1,4 @@
+# build.sh copies figures into build/ and runs xelatex there; only poster.tex
+# is source. Everything else in build/ is regenerated.
+build/*
+!build/poster.tex

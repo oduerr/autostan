@@ -1,0 +1,214 @@
+% Panel 1 figure — the AutoStan harness, drawn in TikZ.
+%
+% Two territories and one channel. Left of the red wall is the agent, which
+% holds no data and runs no code; right of it is the sandbox, which holds the
+% test set. Exactly two things cross: a Stan file going in, one number coming
+% back. That is the whole experimental design, so it is what the picture is of.
+%
+% Why TikZ and not matplotlib: the boxes are `text width=` nodes, so text wraps
+% and the box grows — a label cannot escape its box, which is what kept
+% happening in make_loop_figure.py. Arrows are anchored to node *borders*
+% (agent.east, srv.west), so they stay attached however the boxes resize.
+%
+% SIZING. poster.tex places this with \resizebox{\linewidth}, so the point sizes
+% below are NOT what the reader sees: everything is scaled by 391 mm / (figure
+% width in mm). Narrowing the figure therefore makes its type BIGGER on the
+% poster. That is why the tool descriptions sit on their own lines rather than
+% beside the tool names — it trades height, which the left column has to spare,
+% for width, which sets the legibility of every label in the picture.
+%
+% \input from poster.tex, which supplies ink/mid/soft/rule/wash/alarm and the
+% Helvetica Neue / Menlo setup. Render it on its own with
+%   bash paper_v2/poster/figures/render_loop.sh
+% which prints both the aspect ratio and the resulting on-poster height.
+% Keep aspect >= 2.06 or the left column overflows.
+
+\definecolor{lagent}{HTML}{0353A4}   % the agent side
+\definecolor{lserver}{HTML}{12795A}  % the sandbox side
+
+% Font shorthands — plain macros, NOT tikz styles: a style name is only valid
+% in an option list, and `tiny` would silently collide with LaTeX's \tiny.
+% Note: inside a node, a `\\` must sit OUTSIDE any {…} group, or tikz's align
+% machinery dies with "Undefined control sequence" at the node's closing brace.
+% Each line ends in % — without it the newline becomes an interword space that
+% \resizebox counts as figure width, gluing dead space to the left edge.
+\newcommand{\Fhdr}{\fontsize{28}{33}\selectfont\bfseries}%
+\newcommand{\Fsub}{\fontsize{18}{22}\selectfont\itshape\color{mid}}%
+\newcommand{\Fnote}{\fontsize{17.5}{21.5}\selectfont\color{mid}}%
+\newcommand{\Ftool}{\ttfamily\fontsize{20}{24}\selectfont\bfseries\color{ink}}%
+\newcommand{\Fbul}{\fontsize{18.5}{23}\selectfont\color{ink}}%
+
+% The sandbox box is built by hand (inner sep=0 + minipage) so its green title
+% band can sit flush against the frame; these are its padding lengths.
+\newlength{\srvw}   \setlength{\srvw}{120mm}%
+\newlength{\srvpad} \setlength{\srvpad}{5.5mm}%
+
+\begin{tikzpicture}[
+  x=1mm, y=1mm,
+  font=\fontsize{18.5}{23}\selectfont,
+  % anchor=north west on every box: all three hang from the same top line. The
+  % payload chip under the agent makes up most of the height difference, so the
+  % bottoms come out nearly level without anything being centred by hand.
+  boxbase/.style   = {draw, line width=0.9pt, rounded corners=2.4mm,
+                      inner sep=4.5mm, align=left, anchor=north west},
+  llmbox/.style    = {boxbase, draw=lagent, fill=wash, text width=64mm},
+  agentbox/.style  = {boxbase, draw=lagent, line width=1.5pt, fill=white,
+                      text width=102mm},
+  serverbox/.style = {boxbase, draw=lserver, line width=1.5pt, fill=white,
+                      inner sep=0mm},
+  flow/.style      = {-{Latex[length=5.4mm, width=3.6mm]}, line width=2.0pt},
+]
+
+% ---------------------------------------------------------------- 1. the zoo
+\node[llmbox] (llm) at (0, 0) {%
+  {\Fhdr\color{lagent}ANY LLM}\\[1.4mm]
+  {\fontsize{16}{20}\selectfont\itshape\color{mid}plugs into the same loop}\\[3.8mm]
+  {\ttfamily\fontsize{17.5}{24}\selectfont
+   qwen3.5-122b-a10b\\ deepseek-v4-flash\\ glm-4.7\\ qwen3.6-27b\\
+   gemma-4-31b\\ mistral-medium-128b\\ devstral-2-123b\\
+   openai-gpt-oss-120b}\\[2.0mm]
+  {\Fsub \dots\ 18 in total}\\[3.8mm]
+  \textcolor{rule}{\rule{\linewidth}{0.7pt}}\\[2.0mm]
+  {\Fnote OpenRouter}\\[0.4mm]
+  {\Fnote Ollama (local)}\\[0.4mm]
+  {\Fnote Academic Cloud}%
+};
+
+% ------------------------------------------------------------- 2. the agent
+\node[agentbox] (agent) at (85, 0) {%
+  {\Fhdr\color{lagent}AutoStan agent}\\[1.4mm]
+  {\Fsub our own minimal harness}\\[4.0mm]
+  \colorbox{wash}{\makebox[\dimexpr\linewidth-2\fboxsep][l]{%
+    \ttfamily\fontsize{17.5}{22}\selectfont starts from a blank model.stan}}\\[4.4mm]
+  {\Fbul \textcolor{lagent}{\textbullet}\ sees \textbf{one number} per iteration}\\[1.6mm]
+  {\Fbul \textcolor{lagent}{\textbullet}\ no test data, no ground truth}\\[1.6mm]
+  {\Fbul \textcolor{lagent}{\textbullet}\ no results from other sessions}\\[1.6mm]
+  {\Fbul \textcolor{lagent}{\textbullet}\ stops at \textbf{3 non-improving} steps}%
+};
+
+% ---------------------------------------------------- 3. the sandbox contents
+\node[serverbox] (srv) at (314, 0) {%
+  \begin{minipage}{\srvw}
+  % flush green title band
+  \colorbox{lserver}{\makebox[\dimexpr\srvw-2\fboxsep][l]{%
+    \hspace*{\dimexpr\srvpad-\fboxsep}%
+    \rule[-3.8mm]{0pt}{15mm}\Fhdr\color{white}MCP Stan server}}\\[0mm]
+  \hspace*{\srvpad}\begin{minipage}{\dimexpr\srvw-2\srvpad}
+  \vspace{3.6mm}
+  {\Fsub Model Context Protocol\ ·\ HTTP}\\[0.2mm]
+  {\Fsub its own machine, not the agent's}\\[4.2mm]
+  {\Fbul 7 tools. \textbf{The 3 that matter:}}\\[3.2mm]
+  {\Ftool get\_data\_summary}\ {\Fnote \mbox{dataset.md + min/max/mean/sd}}\\[2.2mm]
+  {\Ftool check\_model}\ {\Fnote \mbox{syntax only}}\\[2.2mm]
+  {\Ftool fit\_and\_evaluate}\ {\Fnote \mbox{MCMC + score}}\\[3.2mm]
+  {\Fnote also 4 utility tools, rarely called}\\[2.4mm]
+  {\fontsize{17.5}{21.5}\selectfont\itshape\color{alarm}
+   \texttt{get\_run\_history} withheld --- it would leak
+   other \mbox{sessions'} results}\\[4.4mm]
+  {\setlength{\fboxrule}{1.2pt}\setlength{\fboxsep}{3.4mm}%
+   \fcolorbox{alarm}{alarm!5}{%
+     \begin{minipage}{\dimexpr\srvw-2\srvpad-2\fboxsep-2\fboxrule}
+     \centering
+     {\fontsize{24}{29}\selectfont\bfseries\color{alarm}held-out test set}\\[1.6mm]
+     {\Fbul scored server-side}\\[0.2mm]
+     {\Fbul never returned}
+     \end{minipage}}}
+  \vspace{6mm}
+  \end{minipage}
+  \end{minipage}%
+};
+
+% ------------------------------------------------------- feed-in from the zoo
+% horizontal, at the agent's own mid-height: llm.east would put the tail at
+% the middle of the much taller zoo box and the arrow would slope
+\draw[flow, color=lagent] (llm.east |- agent.west) -- (agent.west);
+
+% ------------------------------------------------------------- 4. the channel
+% Two straight anti-parallel arrows read better at 1.5 m than the bending arcs
+% this used to have, and they leave the middle band free for their own labels.
+% Only the labels go here; the arrows are drawn last, on top of the wall.
+\coordinate (ain)  at ([yshift= 19mm]agent.east);
+\coordinate (aout) at ([yshift=-19mm]agent.east);
+\coordinate (sin)  at (srv.west |- ain);
+\coordinate (sout) at (srv.west |- aout);
+
+\node[anchor=south west, align=left] at ([xshift=6mm, yshift=2.8mm]ain) {%
+  {\ttfamily\fontsize{23}{27}\selectfont\bfseries\color{lagent}model.stan}\\[0.8mm]
+  {\fontsize{17.5}{21.5}\selectfont\itshape\color{lagent}attempt $k = 1, 2, 3, \dots$}%
+};
+\node[anchor=north west, align=left] at ([xshift=6mm, yshift=-2.8mm]aout) {%
+  {\fontsize{22}{26}\selectfont\bfseries\color{lserver}NLPD$_k$ + diagnostics}\\[0.8mm]
+  {\fontsize{17.5}{21.5}\selectfont\itshape\color{mid}one number per iteration}%
+};
+
+% The whole return payload, verbatim from iteration 5 of the run Panel 2 plots
+% (results_agent_laptop/.../20260511_205920_gemma4:31b, iterations.json). Printing
+% it is the cheapest way to make "one number + diagnostics" checkable rather
+% than asserted. It sits under the agent because that is who receives it — and
+% because that corner was the one piece of dead space left in the picture.
+% One key per line: a two-line version wraps at any size still legible at 1.5 m.
+\node[anchor=north, align=center] (payload) at ([yshift=-9mm]agent.south) {%
+  \colorbox{wash}{\begin{minipage}{58mm}
+  \vspace{1.6mm}
+  {\ttfamily\fontsize{16}{20}\selectfont
+   \{"nlpd": 1.1727,\\
+   \phantom{\{}"n\_divergences": 0,\\
+   \phantom{\{}"r\_hat\_max": 1.0033,\\
+   \phantom{\{}"ess\_bulk\_min": 737\}}
+  \vspace{1.6mm}
+  \end{minipage}}\\[1.8mm]
+  {\fontsize{17}{21}\selectfont\itshape\color{mid}the whole reply --- nothing else}%
+};
+
+% ----------------------------------------------------------------- 5. the wall
+% The hatched red band IS the experiment, so it runs unbroken from the top of
+% the figure to the bottom of it — hence `payload.south`, which is the lowest
+% thing in the picture. Each arrow then carries a white casing and is drawn on
+% top, so the two crossings punch visible holes through the band. A wall with
+% two punctures reads as a wall; the same wall cut into three segments (an
+% earlier attempt) just read as three stray red dashes.
+\coordinate (wx) at (292, 0);
+\coordinate (wt) at ([yshift= 5mm]wx |- llm.north);
+\coordinate (wb) at ([yshift=-5mm]wx |- llm.south);
+\def\wallhalf{6mm}
+\begin{scope}
+  \clip ([xshift=-\wallhalf]wt) rectangle ([xshift=\wallhalf]wb);
+  \fill[alarm!7] ([xshift=-\wallhalf]wt) rectangle ([xshift=\wallhalf]wb);
+  \foreach \i in {-200,-195,...,200}{%
+    \draw[color=alarm, line width=1.0pt, opacity=0.42]
+      ([xshift=-\wallhalf, yshift=\i mm]wx) --
+      ([xshift= \wallhalf, yshift={\i mm + 10mm}]wx);}
+\end{scope}
+\draw[color=alarm, line width=2.2pt] ([xshift=-\wallhalf]wt) -- ([xshift=-\wallhalf]wb);
+\draw[color=alarm, line width=2.2pt] ([xshift= \wallhalf]wt) -- ([xshift= \wallhalf]wb);
+
+% rotated so it needs no horizontal room — the channel has none to spare
+% inside the band, on the band's own fill so it masks the hatching without
+% punching a white hole in the wall
+\node[rotate=90, anchor=center, fill=alarm!7, inner sep=1.2mm]
+     at ([yshift=32mm]wb) {%
+  {\fontsize{18}{22}\selectfont\bfseries\color{alarm}sandbox boundary}%
+};
+
+% ------------------------------------------------- 6. the arrows, over the wall
+\draw[white, line width=8mm] (ain)  -- (sin);
+\draw[white, line width=8mm] (sout) -- (aout);
+\draw[flow, color=lagent,  line width=2.8pt] (ain)  -- (sin);
+\draw[flow, color=lserver, line width=2.8pt] (sout) -- (aout);
+
+% -------------------------------------------------------------- 7. the cycle
+% Two anti-parallel arrows only imply the loop; this says it. The ring sits in
+% the band between them — the one part of the channel with nothing in it — and
+% each half takes the colour and the direction of the arrow it sits under, so
+% blue sweeps left-to-right over the top and green comes back underneath.
+\coordinate (cyc) at ([xshift=45mm]agent.east);
+\def\cycr{13mm}
+\draw[-{Latex[length=3.8mm, width=3.0mm]}, line width=2.6pt, color=lagent]
+  ([shift=(168:\cycr)]cyc) arc[start angle=168, end angle=12, radius=\cycr];
+\draw[-{Latex[length=3.8mm, width=3.0mm]}, line width=2.6pt, color=lserver]
+  ([shift=(-12:\cycr)]cyc) arc[start angle=-12, end angle=-168, radius=\cycr];
+\node[anchor=center] at (cyc) {%
+  {\fontsize{22}{26}\selectfont\bfseries\color{ink}$k$}%
+};
+
+\end{tikzpicture}

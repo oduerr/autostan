@@ -1,0 +1,45 @@
+# AutoStan poster house style — matplotlib
+#
+# WHY: a figure that reads fine in a paper is illegible on A0. Poster figures
+# are displayed ~250-350 mm wide; at figsize 10in (254 mm) the on-poster scale
+# is ~1.0-1.4x, so source font sizes are ~= on-poster point sizes. Poster body
+# text is 23 pt, so figure text must not fall far below ~14 pt or the figure
+# will look like fine print next to the prose.
+#
+# USE:  import matplotlib.pyplot as plt
+#       plt.style.use('paper_v2/poster/figures/poster.mplstyle')
+# and make figures about 10 in wide.
+
+figure.figsize      : 10.0, 6.5
+figure.dpi          : 110
+savefig.dpi         : 200
+savefig.bbox        : tight
+savefig.transparent : False
+
+font.size           : 15
+axes.titlesize      : 19
+axes.labelsize      : 16
+xtick.labelsize     : 14
+ytick.labelsize     : 14
+legend.fontsize     : 14
+figure.titlesize    : 20
+
+axes.titleweight    : bold
+axes.labelweight    : normal
+axes.spines.top     : False
+axes.spines.right   : False
+axes.grid           : True
+grid.alpha          : 0.25
+grid.linestyle      : :
+
+lines.linewidth     : 2.6
+lines.markersize    : 8
+patch.linewidth     : 1.2
+
+# palette matches the poster CSS:
+#   accent #0353a4 (blue) · hot #c1121f (red) · good #12795a (green)
+#   gold   #b07d00        · grey #6c757d      · faint #adb5bd
+axes.prop_cycle : cycler('color', ['0353a4','c1121f','12795a','b07d00','6c757d','adb5bd'])
+
+font.family         : sans-serif
+font.sans-serif     : Helvetica Neue, Helvetica, Arial, DejaVu Sans

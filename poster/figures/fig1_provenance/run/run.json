@@ -1,0 +1,22 @@
+{
+  "timestamp": "20260511_205920",
+  "dataset": "benchmarks/regression_1d",
+  "model": "gemma4:31b",
+  "mcp_server": "http://127.0.0.1:8765/mcp",
+  "base_url": "http://localhost:11434/v1",
+  "max_evals": 20,
+  "max_non_improving": 3,
+  "elapsed_sec": 840.3,
+  "n_evals": 8,
+  "n_invalid_stan": 0,
+  "best_nlpd": 1.1727,
+  "stop_reason": "non_improving (3)",
+  "n_messages": 22,
+  "llm_calls": 10,
+  "total_in_tokens": 48323,
+  "total_out_tokens": 6992,
+  "total_llm_time_sec": 766.58,
+  "avg_tok_per_sec": 9.1,
+  "total_cost_usd": 0.0,
+  "cost_source": "estimated"
+}

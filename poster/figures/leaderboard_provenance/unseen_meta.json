@@ -1,0 +1,8 @@
+{
+  "n": 1200,
+  "seed": 20260810,
+  "oracle_fresh": 1.184,
+  "oracle_original": 0.9443,
+  "design": "25:5 U(0,3):U(3,5)",
+  "n_models": 30
+}

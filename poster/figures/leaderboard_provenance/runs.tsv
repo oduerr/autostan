@@ -1,0 +1,177 @@
+dataset	corpus	run_dir	model	best_nlpd	nlpd_used	defect	n_iter	n_invalid	stop_reason
+regression_1d	v1_cli	20260423_230727_anthropic-claude-sonnet-4.6	anthropic/claude-sonnet-4.6	2.1916	2.1916		5	1	non_improving (3)
+regression_1d	v1_cli	20260513_084504_anthropic-claude-sonnet-4.6	anthropic/claude-sonnet-4.6	1.153	1.153		14	3	non_improving (3)
+regression_1d	v1_cli	20260513_090412_anthropic-claude-sonnet-4.6	anthropic/claude-sonnet-4.6	1.1538	1.1538		12	1	non_improving (3)
+regression_1d	v1_cli	20260513_100954_anthropic-claude-sonnet-4.6	anthropic/claude-sonnet-4.6	1.1865	1.1865		8	1	non_improving (3)
+regression_1d	v2_mcp	20260730_152108_deepseek-v4-flash	deepseek-v4-flash	1.1545	1.1545		12	0	non_improving (3)
+regression_1d	v1_cli	20260423_230955_deepseek-deepseek-chat	deepseek/deepseek-chat	1.9164	1.9164		3	0	model_done
+regression_1d	v1_cli	20260513_180618_deepseek-deepseek-chat	deepseek/deepseek-chat				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_180628_deepseek-deepseek-chat	deepseek/deepseek-chat				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260423_231520_deepseek-deepseek-v3.2	deepseek/deepseek-v3.2	1.1483	1.1483		13	0	non_improving (3)
+regression_1d	v1_cli	20260424_000302_deepseek-deepseek-v3.2	deepseek/deepseek-v3.2	2.1913	2.1913		5	2	non_improving (3)
+regression_1d	v1_cli	20260424_000530_deepseek-deepseek-v3.2	deepseek/deepseek-v3.2	1.1459	1.1459		9	0	model_done
+regression_1d	v1_cli	20260424_001441_deepseek-deepseek-v3.2	deepseek/deepseek-v3.2	1.1531	1.1531		9	2	non_improving (3)
+regression_1d	v1_cli	20260424_073215_deepseek-deepseek-v3.2	deepseek/deepseek-v3.2	1.1694	1.1694		12	0	non_improving (3)
+regression_1d	v1_cli	20260426_165109_deepseek-deepseek-v3.2	deepseek/deepseek-v3.2	1.1363	1.1363		19	4	non_improving (3)
+regression_1d	v1_cli	20260513_194601_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	1.1574	1.1574		8	0	non_improving (3)
+regression_1d	v1_cli	20260513_195140_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	1.1102	1.1102		11	2	non_improving (3)
+regression_1d	v1_cli	20260513_200631_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash				3	3	non_improving (3)
+regression_1d	v1_cli	20260513_200718_deepseek-deepseek-v4-pro	deepseek/deepseek-v4-pro	1.1569	1.1569		11	2	non_improving (3)
+regression_1d	v1_cli	20260513_201555_deepseek-deepseek-v4-pro	deepseek/deepseek-v4-pro	1.1501	1.1501		9	2	non_improving (3)
+regression_1d	v1_cli	20260513_202103_deepseek-deepseek-v4-pro	deepseek/deepseek-v4-pro	1.1509	1.1509		11	2	non_improving (3)
+regression_1d	v1_cli	20260511_202130_gemma4:26b	gemma4:26b	1.3557	1.3557		6	1	model_done
+regression_1d	v1_cli	20260511_202545_gemma4:26b	gemma4:26b	1.1583	1.1583		12	5	non_improving (3)
+regression_1d	v1_cli	20260511_203006_gemma4:26b	gemma4:26b	1.5605	1.5605		6	3	non_improving (3)
+regression_1d	v1_cli	20260511_203219_gemma4:31b	gemma4:31b	1.1724	1.1724		9	1	model_done
+regression_1d	v1_cli	20260511_204632_gemma4:31b	gemma4:31b	1.1727	1.1727		9	1	non_improving (3)
+regression_1d	v1_cli	20260511_205920_gemma4:31b	gemma4:31b	1.1727	1.1727		8	0	non_improving (3)
+regression_1d	v1_cli	20260511_201632_gemma4:e2b	gemma4:e2b				1	1	model_done
+regression_1d	v1_cli	20260511_201658_gemma4:e2b	gemma4:e2b	1.4209	1.4209		1	0	model_done
+regression_1d	v1_cli	20260511_201719_gemma4:e2b	gemma4:e2b				2	2	model_done
+regression_1d	v1_cli	20260511_201750_gemma4:e4b	gemma4:e4b	2.1343	2.1343		6	0	model_done
+regression_1d	v1_cli	20260511_202049_gemma4:e4b	gemma4:e4b				0	0	model_done
+regression_1d	v1_cli	20260511_202055_gemma4:e4b	gemma4:e4b				2	2	model_done
+regression_1d	v1_cli	20260423_232824_google-gemini-3-flash-preview	google/gemini-3-flash-preview	1.2038	1.2038		10	5	non_improving (3)
+regression_1d	v1_cli	20260423_233057_google-gemini-3-flash-preview	google/gemini-3-flash-preview	2.1628	2.1628		4	1	non_improving (3)
+regression_1d	v1_cli	20260513_180643_google-gemini-3-flash-preview	google/gemini-3-flash-preview				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_182629_google-gemini-3-flash-preview	google/gemini-3-flash-preview	1.151	1.151		14	2	non_improving (3)
+regression_1d	v1_cli	20260514_175027_google-gemini-3-flash-preview	google/gemini-3-flash-preview	1.5605	1.5605		6	3	non_improving (3)
+regression_1d	v1_cli	20260423_224152_google-gemma-4-26b-a4b-it	google/gemma-4-26b-a4b-it	2.1547	2.1547		18	11	model_done
+regression_1d	v1_cli	20260423_225727_google-gemma-4-26b-a4b-it	google/gemma-4-26b-a4b-it	1.5555	1.5555		5	0	model_done
+regression_1d	v1_cli	20260513_180659_google-gemma-4-26b-a4b-it	google/gemma-4-26b-a4b-it				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_182947_google-gemma-4-26b-a4b-it	google/gemma-4-26b-a4b-it	2.2426	2.2426		4	2	non_improving (3)
+regression_1d	v1_cli	20260423_223658_google-gemma-4-31b-it	google/gemma-4-31b-it	1.1739	1.1739		8	0	model_done
+regression_1d	v1_cli	20260507_110632_google-gemma-4-31b-it	google/gemma-4-31b-it	2.2265	2.2265		1	0	max_evals (1)
+regression_1d	v1_cli	20260513_180714_google-gemma-4-31b-it	google/gemma-4-31b-it				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260514_175115_google-gemma-4-31b-it	google/gemma-4-31b-it	1.1739	1.1739		8	0	model_done
+regression_1d	v1_cli	20260514_173723_google-google-gemini-3-flash-preview	google/google/gemini-3-flash-preview				0	0	api_error (Error code: 400 - {'error': {'message': 'google/google/gemini-3-flash-preview is not a valid model ID', 'code': 400}, 'user_id': 'user_3Cm17kHt2agQSEl19DbfMFuvmxE'})
+regression_1d	v1_cli	20260514_173730_google-google-gemma-4-31b-it	google/google/gemma-4-31b-it				0	0	api_error (Error code: 400 - {'error': {'message': 'google/google/gemma-4-31b-it is not a valid model ID', 'code': 400}, 'user_id': 'user_3Cm17kHt2agQSEl19DbfMFuvmxE'})
+regression_1d	v1_cli	20260426_124129_gpt-4.1-mini	gpt-4.1-mini	1.554	1.554		2	0	max_evals (2)
+regression_1d	v1_cli	20260513_180729_gpt-4.1-mini	gpt-4.1-mini				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_180740_gpt-4.1-mini	gpt-4.1-mini				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_183238_gpt-4.1-mini	gpt-4.1-mini	1.1471	1.1471		8	2	model_done
+regression_1d	v1_cli	20260513_183501_gpt-4.1-mini	gpt-4.1-mini	1.2559	1.2559		7	0	model_done
+regression_1d	v1_cli	20260427_170608_gpt-5.4-mini	gpt-5.4-mini	1.5508	1.5508		3	0	model_done
+regression_1d	v1_cli	20260427_170758_gpt-5.4-mini	gpt-5.4-mini	2.2257	2.2257		4	0	model_done
+regression_1d	v1_cli	20260513_180755_gpt-5.4-mini	gpt-5.4-mini				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_183725_gpt-5.4-mini	gpt-5.4-mini	2.1798	2.1798		4	1	model_done
+regression_1d	v2_mcp	20260730_151943_meta-llama-3.1-8b-instruct	meta-llama-3.1-8b-instruct				3	3	non_improving (3)
+regression_1d	v1_cli	20260423_225941_meta-llama-llama-3.3-70b-instruct	meta-llama/llama-3.3-70b-instruct				3	3	non_improving (3)
+regression_1d	v1_cli	20260423_230433_meta-llama-llama-4-scout	meta-llama/llama-4-scout				0	0	model_done
+regression_1d	v1_cli	20260423_234223_minimax-minimax-m2.5	minimax/minimax-m2.5	1.1147	1.1147		12	1	non_improving (3)
+regression_1d	v1_cli	20260423_235525_minimax-minimax-m2.5	minimax/minimax-m2.5	1.1801	1.1801		8	1	non_improving (3)
+regression_1d	v1_cli	20260423_235826_minimax-minimax-m2.5	minimax/minimax-m2.5	1.1833	1.1833		8	0	non_improving (3)
+regression_1d	v1_cli	20260513_203457_mistralai-mistral-large-2512	mistralai/mistral-large-2512	1.3984	1.3984		8	1	non_improving (3)
+regression_1d	v1_cli	20260513_203804_mistralai-mistral-large-2512	mistralai/mistral-large-2512	1.3641	1.3641		5	0	model_done
+regression_1d	v1_cli	20260513_203948_mistralai-mistral-large-2512	mistralai/mistral-large-2512	1.1581	1.1581		9	1	model_done
+regression_1d	v1_cli	20260514_175441_openai-o4-mini	openai/o4-mini	1.2101	1.2101		12	2	non_improving (3)
+regression_1d	v1_cli	20260514_175929_openai-o4-mini	openai/o4-mini	1.1493	1.1493		8	0	non_improving (3)
+regression_1d	v1_cli	20260514_180959_openai-o4-mini	openai/o4-mini	1.1299	1.1299		13	0	non_improving (3)
+regression_1d	v1_cli	20260424_002752_qwen-qwen3-235b-a22b	qwen/qwen3-235b-a22b	1.1569	1.1569		10	3	non_improving (3)
+regression_1d	v1_cli	20260424_003335_qwen-qwen3-235b-a22b	qwen/qwen3-235b-a22b	1.151	1.151		9	1	non_improving (3)
+regression_1d	v1_cli	20260424_003949_qwen-qwen3-235b-a22b	qwen/qwen3-235b-a22b	1.2165	1.2165		6	0	model_done
+regression_1d	v1_cli	20260429_065508_qwen-qwen3.5-122b-a10b	qwen/qwen3.5-122b-a10b	1.1476	1.1476		11	1	non_improving (3)
+regression_1d	v1_cli	20260513_180918_qwen-qwen3.5-122b-a10b	qwen/qwen3.5-122b-a10b				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_181019_qwen-qwen3.5-122b-a10b	qwen/qwen3.5-122b-a10b				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_183955_qwen-qwen3.5-122b-a10b	qwen/qwen3.5-122b-a10b	1.1494	1.1494		13	2	non_improving (3)
+regression_1d	v1_cli	20260513_184220_qwen-qwen3.5-122b-a10b	qwen/qwen3.5-122b-a10b	1.5557	1.5557		6	1	non_improving (3)
+regression_1d	v1_cli	20260429_063549_qwen-qwen3.5-27b	qwen/qwen3.5-27b	1.1683	1.1683		10	1	non_improving (3)
+regression_1d	v1_cli	20260513_181045_qwen-qwen3.5-27b	qwen/qwen3.5-27b				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_181128_qwen-qwen3.5-27b	qwen/qwen3.5-27b				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_184332_qwen-qwen3.5-27b	qwen/qwen3.5-27b	1.5687	1.5687		6	2	non_improving (3)
+regression_1d	v1_cli	20260513_184527_qwen-qwen3.5-27b	qwen/qwen3.5-27b	1.1534	1.1534		9	0	non_improving (3)
+regression_1d	v1_cli	20260513_194157_qwen-qwen3.5-27b	qwen/qwen3.5-27b	1.161	1.161		9	0	non_improving (3)
+regression_1d	v1_cli	20260513_194425_qwen-qwen3.5-27b	qwen/qwen3.5-27b	1.6524	1.6524		8	3	non_improving (3)
+regression_1d	v1_cli	20260429_064005_qwen-qwen3.5-35b-a3b	qwen/qwen3.5-35b-a3b	1.5661	1.5661		3	0	model_done
+regression_1d	v1_cli	20260513_181150_qwen-qwen3.5-35b-a3b	qwen/qwen3.5-35b-a3b				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_181208_qwen-qwen3.5-35b-a3b	qwen/qwen3.5-35b-a3b				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_184836_qwen-qwen3.5-35b-a3b	qwen/qwen3.5-35b-a3b	1.1384	1.1384		11	1	non_improving (3)
+regression_1d	v1_cli	20260513_185218_qwen-qwen3.5-35b-a3b	qwen/qwen3.5-35b-a3b	1.1583	1.1583		11	3	non_improving (3)
+regression_1d	v1_cli	20260429_065718_qwen-qwen3.5-397b-a17b	qwen/qwen3.5-397b-a17b	1.1636	1.1636		10	1	non_improving (3)
+regression_1d	v1_cli	20260513_181241_qwen-qwen3.5-397b-a17b	qwen/qwen3.5-397b-a17b				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_181258_qwen-qwen3.5-397b-a17b	qwen/qwen3.5-397b-a17b				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_185517_qwen-qwen3.5-397b-a17b	qwen/qwen3.5-397b-a17b	1.3316	1.3316		9	3	non_improving (3)
+regression_1d	v1_cli	20260513_185757_qwen-qwen3.5-397b-a17b	qwen/qwen3.5-397b-a17b	1.3338	1.3338		9	1	non_improving (3)
+regression_1d	v1_cli	20260429_065505_qwen-qwen3.5-72b	qwen/qwen3.5-72b				0	0	api_error (Error code: 400 - {'error': {'message': 'qwen/qwen3.5-72b is not a valid model ID', 'code': 400}, 'user_id': 'user_3Cm17kHt2agQSEl19DbfMFuvmxE'})
+regression_1d	v1_cli	20260428_221453_qwen-qwen3.5-9b	qwen/qwen3.5-9b				0	0	model_done
+regression_1d	v1_cli	20260428_224836_qwen-qwen3.5-9b	qwen/qwen3.5-9b	1.5329	1.5329		4	0	model_done
+regression_1d	v1_cli	20260428_232140_qwen-qwen3.5-9b	qwen/qwen3.5-9b	1.5637	1.5637		2	0	model_done
+regression_1d	v1_cli	20260429_063453_qwen-qwen3.5-9b	qwen/qwen3.5-9b				1	1	model_done
+regression_1d	v1_cli	20260511_183651_qwen3:14b	qwen3:14b	2.2426	2.2426		4	1	non_improving (3)
+regression_1d	v1_cli	20260511_184112_qwen3:14b	qwen3:14b	1.1875	1.1875		6	1	model_done
+regression_1d	v1_cli	20260511_185816_qwen3:14b	qwen3:14b	2.1356	2.1356		10	3	model_done
+regression_1d	v1_cli	20260511_191138_qwen3:30b	qwen3:30b				0	0	model_done
+regression_1d	v1_cli	20260511_191210_qwen3:30b	qwen3:30b	1.3538	1.3538		6	0	model_done
+regression_1d	v1_cli	20260511_191856_qwen3:30b	qwen3:30b	1.9868	1.9868		11	2	non_improving (3)
+regression_1d	v1_cli	20260511_193613_qwen3:32b	qwen3:32b	1.4926	1.4926		8	3	non_improving (3)
+regression_1d	v1_cli	20260511_195222_qwen3:32b	qwen3:32b	2.1922	2.1922		4	0	model_done
+regression_1d	v1_cli	20260511_201123_qwen3:32b	qwen3:32b				3	3	non_improving (3)
+regression_1d	v1_cli	20260511_180546_qwen3:4b	qwen3:4b	2.2262	2.2262		5	1	non_improving (3)
+regression_1d	v1_cli	20260511_181446_qwen3:4b	qwen3:4b	2.2448	2.2448		3	1	model_done
+regression_1d	v1_cli	20260511_182029_qwen3:4b	qwen3:4b	2.2533	2.2533		4	1	non_improving (3)
+regression_1d	v1_cli	20260511_182758_qwen3:8b	qwen3:8b	2.2478	2.2478		4	2	non_improving (3)
+regression_1d	v1_cli	20260511_183007_qwen3:8b	qwen3:8b	2.2478	2.2478		4	2	non_improving (3)
+regression_1d	v1_cli	20260511_183204_qwen3:8b	qwen3:8b	2.1796	2.1796		6	2	non_improving (3)
+regression_1d	v1_cli	20260423_233821_x-ai-grok-4.1-fast	x-ai/grok-4.1-fast	1.1685	1.1685		11	2	non_improving (3)
+regression_1d	v1_cli	20260423_234145_x-ai-grok-4.1-fast	x-ai/grok-4.1-fast	2.2265	2.2265		4	1	non_improving (3)
+regression_1d	v1_cli	20260513_182307_x-ai-grok-4.1-fast	x-ai/grok-4.1-fast				0	0	api_error (Connection error.)
+regression_1d	v1_cli	20260513_190024_x-ai-grok-4.1-fast	x-ai/grok-4.1-fast	1.1488	1.1488		12	1	non_improving (3)
+regression_1d	v1_cli	20260424_001925_xiaomi-mimo-v2-pro	xiaomi/mimo-v2-pro	1.1746	1.1746		9	2	non_improving (3)
+regression_1d	v1_cli	20260424_002148_xiaomi-mimo-v2-pro	xiaomi/mimo-v2-pro	1.1739	1.1739		9	0	non_improving (3)
+regression_1d	v1_cli	20260424_002531_xiaomi-mimo-v2-pro	xiaomi/mimo-v2-pro	1.1727	1.1727		9	0	non_improving (3)
+spatial_2	v2_mcp	20260802_115341_apertus-70b-instruct-2509	apertus-70b-instruct-2509				0	0	model_done
+spatial_2	v2_mcp	20260802_132734_apertus-70b-instruct-2509	apertus-70b-instruct-2509				0	0	model_done
+spatial_2	v2_mcp	20260730_154442_deepseek-v4-flash	deepseek-v4-flash	2.1152	2.4082	unnormalised_density	20	0	max_evals (20)
+spatial_2	v2_mcp	20260730_170745_deepseek-v4-flash	deepseek-v4-flash	2.4142	2.4142		7	0	non_improving (3)
+spatial_2	v2_mcp	20260730_174950_deepseek-v4-flash	deepseek-v4-flash	2.107	2.4155	unnormalised_density	15	1	non_improving (3)
+spatial_2	v2_mcp	20260730_170747_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	2.4168	2.4168		18	0	non_improving (3)
+spatial_2	v2_mcp	20260730_203033_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	2.4529	2.4529		14	0	non_improving (3)
+spatial_2	v2_mcp	20260730_213954_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	2.7853	2.7853		7	2	non_improving (3)
+spatial_2	v2_mcp	20260801_081147_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	2.8192	2.8192		4	1	api_error (Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'deepseek/deepseek-v4-flash is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations', 'provider_name': 'StreamLake', 'is_byok': False, 'limit_source': 'upstream_provider_shared_pool', 'remedy_hint': 'Retry shortly, add your own provider key (https://openrouter.ai/settings/integrations), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing'}}, 'user_id': 'user_3Cm17kHt2agQSEl19DbfMFuvmxE'})
+spatial_2	v2_mcp	20260801_091616_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	2.4228	2.4228		9	2	non_improving (3)
+spatial_2	v2_mcp	20260801_100946_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	2.4098	2.4098		8	0	non_improving (3)
+spatial_2	v2_mcp	20260801_101404_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	2.411	2.411		10	4	non_improving (3)
+spatial_2	v2_mcp	20260801_103720_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	1.9104	2.408	unnormalised_density	12	2	non_improving (3)
+spatial_2	v2_mcp	20260801_110013_deepseek-deepseek-v4-flash	deepseek/deepseek-v4-flash	2.8192	2.8192		4	2	api_error (Error code: 429 - {'error': {'message': 'Provider returned error', 'code': 429, 'metadata': {'raw': 'deepseek/deepseek-v4-flash is temporarily rate-limited upstream. Please retry shortly, or add your own key to accumulate your rate limits: https://openrouter.ai/settings/integrations', 'provider_name': 'Ionstream', 'is_byok': False, 'limit_source': 'upstream_provider_shared_pool', 'remedy_hint': 'Retry shortly, add your own provider key (https://openrouter.ai/settings/integrations), or route to another provider with provider routing: https://openrouter.ai/docs/features/provider-routing'}}, 'user_id': 'user_3Cm17kHt2agQSEl19DbfMFuvmxE'})
+spatial_2	v2_mcp	20260731_131011_deepseek-deepseek-v4-pro	deepseek/deepseek-v4-pro	2.4165	2.4165		9	2	non_improving (3)
+spatial_2	v2_mcp	20260731_132025_deepseek-deepseek-v4-pro	deepseek/deepseek-v4-pro	2.7853	2.7853		7	2	non_improving (3)
+spatial_2	v2_mcp	20260731_132752_deepseek-deepseek-v4-pro	deepseek/deepseek-v4-pro	2.4229	2.4229		8	3	non_improving (3)
+spatial_2	v2_mcp	20260803_111752_devstral-2-123b-instruct-2512_8013d4	devstral-2-123b-instruct-2512				0	0	api_error (Request timed out.)
+spatial_2	v2_mcp	20260803_113231_devstral-2-123b-instruct-2512_78e32e	devstral-2-123b-instruct-2512				0	0	api_error (Request timed out.)
+spatial_2	v2_mcp	20260803_115207_devstral-2-123b-instruct-2512_2e6495	devstral-2-123b-instruct-2512	2.8145	2.8145		6	2	api_error (Error code: 500)
+spatial_2	v2_mcp	20260731_131315_gemma-4-31b-it	gemma-4-31b-it	2.8237	2.8237		5	2	non_improving (3)
+spatial_2	v2_mcp	20260731_131549_gemma-4-31b-it	gemma-4-31b-it	2.8237	2.8237		5	2	non_improving (3)
+spatial_2	v2_mcp	20260731_131832_gemma-4-31b-it	gemma-4-31b-it				3	3	non_improving (3)
+spatial_2	v2_mcp	20260803_083412_glm-4.7_36072e	glm-4.7	2.4212	2.4212		20	1	max_evals (20)
+spatial_2	v2_mcp	20260803_083553_glm-4.7_59a066	glm-4.7	2.4229	2.4229		8	5	non_improving (3)
+spatial_2	v2_mcp	20260803_111220_glm-4.7_09b0c8	glm-4.7	2.8196	2.8196		5	3	non_improving (3)
+spatial_2	v2_mcp	20260731_131014_google-gemma-4-31b-it	google/gemma-4-31b-it	2.8238	2.8238		6	3	non_improving (3)
+spatial_2	v2_mcp	20260803_083549_meta-llama-3.1-8b-instruct_34c040	meta-llama-3.1-8b-instruct				0	0	model_done
+spatial_2	v2_mcp	20260803_113256_meta-llama-3.1-8b-instruct_007363	meta-llama-3.1-8b-instruct				3	3	non_improving (3)
+spatial_2	v2_mcp	20260803_121607_meta-llama-3.1-8b-instruct_08c608	meta-llama-3.1-8b-instruct				0	0	api_error (Error code: 500)
+spatial_2	v2_mcp	20260731_155056_mistral-medium-3.5-128b	mistral-medium-3.5-128b				3	3	non_improving (3)
+spatial_2	v2_mcp	20260731_163007_mistral-medium-3.5-128b	mistral-medium-3.5-128b	2.8187	2.8187		5	3	non_improving (3)
+spatial_2	v2_mcp	20260731_163425_mistral-medium-3.5-128b	mistral-medium-3.5-128b	2.785	2.785		7	4	non_improving (3)
+spatial_2	v2_mcp	20260731_163730_mistral-medium-3.5-128b	mistral-medium-3.5-128b	2.8192	2.8192		5	3	non_improving (3)
+spatial_2	v2_mcp	20260731_164127_mistral-medium-3.5-128b	mistral-medium-3.5-128b	2.764	2.764		10	1	non_improving (3)
+spatial_2	v2_mcp	20260731_164609_mistral-medium-3.5-128b	mistral-medium-3.5-128b	2.8097	2.8097		8	3	non_improving (3)
+spatial_2	v2_mcp	20260803_083412_openai-gpt-oss-120b_59e1ce	openai-gpt-oss-120b				3	3	non_improving (3)
+spatial_2	v2_mcp	20260803_111609_openai-gpt-oss-120b_140385	openai-gpt-oss-120b				3	3	non_improving (3)
+spatial_2	v2_mcp	20260803_112947_openai-gpt-oss-120b_4d00ec	openai-gpt-oss-120b	2.8204	2.8204		5	0	non_improving (3)
+spatial_2	v2_mcp	20260731_141022_qwen-qwen3.5-27b	qwen/qwen3.5-27b	2.785	2.785		8	2	non_improving (3)
+spatial_2	v2_mcp	20260731_141750_qwen-qwen3.5-27b	qwen/qwen3.5-27b	2.7851	2.7851		7	3	non_improving (3)
+spatial_2	v2_mcp	20260731_142041_qwen-qwen3.5-27b	qwen/qwen3.5-27b	2.7851	2.7851		7	0	non_improving (3)
+spatial_2	v2_mcp	20260802_113602_qwen3-30b-a3b-instruct-2507	qwen3-30b-a3b-instruct-2507	2.82	2.82		3	0	model_done
+spatial_2	v2_mcp	20260802_120425_qwen3-30b-a3b-instruct-2507	qwen3-30b-a3b-instruct-2507	2.814	2.814		5	1	model_done
+spatial_2	v2_mcp	20260802_113817_qwen3-coder-next	qwen3-coder-next	2.786	2.786		6	1	non_improving (3)
+spatial_2	v2_mcp	20260802_121222_qwen3-coder-next	qwen3-coder-next	6.4664	6.4664		5	4	non_improving (3)
+spatial_2	v2_mcp	20260802_125656_qwen3-coder-next	qwen3-coder-next	2.7547	2.7547		10	4	non_improving (3)
+spatial_2	v2_mcp	20260803_083547_qwen3-omni-30b-a3b-instruct_2b1b57	qwen3-omni-30b-a3b-instruct				0	0	"api_error (Error code: 400 - {'error': {'message': '""auto"" tool choice requires --enable-auto-tool-choice and --tool-call-parser to be set', 'type': 'BadRequestError', 'param': None, 'code': 400}})"
+spatial_2	v2_mcp	20260802_111842_qwen3.5-122b-a10b	qwen3.5-122b-a10b	2.4046	2.4046		15	4	non_improving (3)
+spatial_2	v2_mcp	20260802_125656_qwen3.5-122b-a10b	qwen3.5-122b-a10b	2.418	2.418		10	2	non_improving (3)
+spatial_2	v2_mcp	20260802_111842_qwen3.5-397b-a17b	qwen3.5-397b-a17b	2.4134	2.4134		19	3	non_improving (3)
+spatial_2	v2_mcp	20260803_085216_qwen3.6-27b_5964cc	qwen3.6-27b	2.8202	2.8202		5	3	non_improving (3)
+spatial_2	v2_mcp	20260803_091310_qwen3.6-27b_d3b05d	qwen3.6-27b	2.7845	2.7845		8	4	non_improving (3)
+spatial_2	v2_mcp	20260803_111220_qwen3.6-27b_722ee6	qwen3.6-27b	2.82	2.82		5	3	non_improving (3)
+spatial_2	v2_mcp	20260802_115158_qwen3.6-35b-a3b	qwen3.6-35b-a3b	2.785	2.785		6	3	non_improving (3)
+spatial_2	v2_mcp	20260802_132027_qwen3.6-35b-a3b	qwen3.6-35b-a3b	2.7194	2.7194		10	3	non_improving (3)
