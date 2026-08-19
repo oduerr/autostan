@@ -4,10 +4,12 @@ Autonomous Bayesian model improvement via scalar reward. Inspired by [karpathy/a
 
 A coding agent iteratively edits a Stan model, evaluates it via NLPD on held-out data, and keeps or reverts changes — no explicit search algorithm, no critic, just a single scalar reward.
 
-> **For practical use on your own data**, see the [AutoStan skill](https://github.com/tidit-ch/autostan-skill) — a self-contained Claude Code skill that runs the full AutoStan loop without requiring a protected evaluation script.
-> This repository contains the code to reproduce the experiments **in the preprint**.
+> **For practical use on your own data**, see the [AutoStan skill](https://github.com/tidit-ch/autostan-skill) — a self-contained Claude Code skill that runs the full AutoStan loop without requiring a protected evaluation script. Or an MCP-Server [stan-mcp-server](https://github.com/oduerr/stan-mcp-server) which takes let's your agent run stan on a remote server.
 
+> This repository contains the code to reproduce the experiments **in the preprint**.
 Preprint: http://arxiv.org/abs/2603.27766
+
+Currently a second version of the preprint using a custom loop is in preparation. A poster of that work has been shown on StanCon2026.   
 
 ## Setup
 
